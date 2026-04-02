@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+
+model Student {
+  id          String   @id @default(uuid())
+  name        String
+  email       String   @unique
+  courseCode  String?   // manually fill karoge
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+}
+
+model Course {
+  id          String   @id @default(uuid())
+  title       String
+  code        String   @unique   // manually fill karoge
+  description String?
+  deletedAt   DateTime?
+}
+

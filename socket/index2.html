@@ -1,0 +1,13 @@
+<script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+<script>
+  const socket = io("http://localhost:3001"); // connect Server1
+
+  function sendToServer1() {
+    const msg = document.getElementById("msgInput").value;
+    socket.emit("message-from-server2", msg);
+    console.log("Sent to Server1:", msg);
+  }
+</script>
+
+<input type="text" id="msgInput" placeholder="Message to Server1">
+<button onclick="sendToServer1()">Send</button>
